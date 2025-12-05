@@ -26,7 +26,58 @@ namespace topit
     p_t next(p_t) const override;
     p_t d;
   };
+  struct Vertical : IDraw
+  {
+    Verical(int x, int y1, int y2)
+    Vertical(p_t start)
+    p_t begin() const override;
+    p_t next(p_t) const override;
+    p_t sp;
+    p_t ep;
+    int lng;
+  };
 }
+
+topit::Vertical::Vertical(p_t start, int lng):
+  IDraw(),
+  sp(start),
+  lng(lng)
+{}
+
+topit::Vertical::Vertical(int x, int y1, int y2):
+  IDraw(),
+  if y1 < y2
+  {
+    sp{x,y1},
+    ep{x,y2},
+    lng(y2 - y1 + 1)
+  }
+  else
+  {
+    sp{x,y2},
+    ep{x,y1},
+    lng(y1 - y2 + 1)
+  }
+{}
+
+topit::Vertical::Vertical::begin() const
+{
+  return sp;
+}
+
+topit::Vertical::Vertical::next(p_t prev) const
+{
+  size_t i = 1;
+  if (i < lng)
+  {
+    p_t np = {sp.x, sp.y + i}
+    i++
+    return np;
+  }
+  return prev;
+}
+
+
 
 bool topit::operator==(p_t a, p_t b)
 {
@@ -57,10 +108,12 @@ topit::p_t topit::Dot::next(p_t prev) const
 {
   if (prev != begin())
   {
-    throw std::logic_error("bad impl");
+    throw std::logic_error("bad input");
   }
   return d;
 }
+
+
 // должен расширять заданный массив точками из очередной фигуры
 size_t points(const IDraw & d, p_t ** pts, size_t & s);
 // найти минимум и максимум по каждой координате и сформировать фрейм
@@ -90,6 +143,7 @@ int main()
     shps[0] = new Dot(0, 0);
     shps[1] = new Dot(5, 2);
     shps[2] = new Dot(1, 6);
+    shps[3] = new Vertical(2, 3, 9);
     for (size_t i = 0; i < lng_shps; i++)
     {
       s += points(*(shps[i]), & pts, s);
